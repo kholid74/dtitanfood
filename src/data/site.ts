@@ -3,7 +3,7 @@ export const site = {
   tagline: "Homemade Food & Catering",
   description:
     "Masakan rumahan dan katering untuk meja keluarga, syukuran, dan momen istimewa. Tanyakan menu D'titans Food langsung melalui WhatsApp.",
-  url: "https://dtitansfood.com",
+  url: "https://dtitanfood.vercel.app",
   locale: "id_ID",
   language: "id",
   themeColor: "#F7F1E7",
