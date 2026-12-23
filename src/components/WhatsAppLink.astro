@@ -27,15 +27,29 @@ const variantClass: Record<NonNullable<Props["variant"]>, string> = {
   text: "text-link",
   "text-light": "text-link text-link--light",
 };
+
+const whatsappUrl = buildWhatsAppUrl(message);
 ---
 
-<a
-  href={buildWhatsAppUrl(message)}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label={ariaLabel}
-  class:list={[variantClass[variant], className]}
->
-  <span>{label}</span>
-  {icon && <Icon name="arrow-up-right" />}
-</a>
+{
+  whatsappUrl ? (
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel}
+      class:list={[variantClass[variant], className]}
+    >
+      <span>{label}</span>
+      {icon && <Icon name="arrow-up-right" />}
+    </a>
+  ) : (
+    <span
+      class:list={[variantClass[variant], "is-pending-contact", className]}
+      title="Nomor WhatsApp resmi sedang dikonfirmasi"
+    >
+      <span>{label}</span>
+      {icon && <Icon name="arrow-up-right" />}
+    </span>
+  )
+}

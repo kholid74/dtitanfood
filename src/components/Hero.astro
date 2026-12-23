@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
-import heroImage from "../assets/images/hero/hero.jpg";
+import heroImage from "../assets/images/hero/dtitans-hero-food-spread.webp";
 import Icon from "./Icon.astro";
 import WhatsAppLink from "./WhatsAppLink.astro";
 import { heroContent } from "../data/content";
@@ -45,21 +45,22 @@ import { site } from "../data/site";
       <div class="hero-photo">
         <Image
           src={heroImage}
-          alt="Ilustrasi daging panggang dengan sayuran hijau, cabai, dan saus di atas meja kayu."
-          widths={[480, 720, 1000]}
-          sizes="(min-width: 1024px) 41vw, (min-width: 768px) 88vw, 92vw"
+          alt="Aneka sajian D'titans Food, mulai dari dimsum, risoles, cookies, tumpeng hingga dessert."
+          width={1536}
+          height={1024}
+          widths={[480, 768, 1024, 1536]}
+          sizes="(min-width: 1024px) 56vw, (min-width: 768px) 88vw, 92vw"
           loading="eager"
           fetchpriority="high"
           decoding="async"
         />
       </div>
-      <figcaption class="hero-caption">{heroContent.imageCaption}</figcaption>
     </figure>
   </div>
 
   <div class="hero-services">
     <div class="shell hero-services-inner">
-      <p class="hero-services-note">Untuk meja sehari-hari &amp; acara yang lebih besar.</p>
+      <p class="hero-services-note">Masakan rumahan untuk harian &amp; acara.</p>
       <nav aria-label="Jelajahi layanan">
         <ul class="hero-services-links">
           {

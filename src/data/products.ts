@@ -1,79 +1,72 @@
 import type { ImageMetadata } from "astro";
 
-import nasiGoreng from "../assets/images/products/nasi-goreng.jpg";
 import ayamBakar from "../assets/images/products/ayam-bakar.jpg";
-import nasiKuah from "../assets/images/products/nasi-kuah.jpg";
-import lapisLegit from "../assets/images/products/lapis-legit.jpg";
-import boluCokelat from "../assets/images/products/bolu-cokelat.jpg";
-import puding from "../assets/images/products/puding.jpg";
+import ayamPan from "../assets/images/gallery/ayam-pan.jpg";
 
 export interface Product {
   slug: string;
   name: string;
   description: string;
-  image: ImageMetadata;
+  tier: "primary" | "secondary" | "supporting";
+  /** Null when no accurate photo exists yet (renders neutral development placeholder). */
+  image: ImageMetadata | null;
   alt: string;
-  /** Stock/generated placeholder. Replace with real product photography. */
   placeholder: boolean;
-  credit?: {
-    label: string;
-    href: string;
-  };
+  placeholderNote?: string;
 }
 
 export const products: Product[] = [
   {
-    slug: "nasi-goreng-kampung",
-    name: "Nasi Goreng Kampung",
+    slug: "dimsum-keju-lumer",
+    name: "Dimsum Keju Lumer",
     description:
-      "Nasi goreng dengan aroma bawang, telur, dan sayuran hijau—gurih, hangat, dan akrab di meja.",
-    image: nasiGoreng,
-    alt: "Ilustrasi nasi goreng kampung dengan telur dan irisan lemon.",
+      "Dimsum keju lumer khas D'titans Food—gurih, lembut, dan cocok untuk camilan harian maupun suguhan acara.",
+    tier: "primary",
+    image: null,
+    alt: "Placeholder pengembangan untuk foto asli Dimsum Keju Lumer.",
     placeholder: true,
+    placeholderNote: "Foto asli Dimsum Keju Lumer menyusul",
   },
   {
-    slug: "ayam-bakar-bumbu-rujak",
-    name: "Ayam Bakar Bumbu Rujak",
+    slug: "risoles",
+    name: "Risoles",
     description:
-      "Ayam berbumbu manis-pedas, dibakar hingga harum dengan sisi yang sedikit gosong.",
+      "Risoles goreng renyah dengan isian gurih untuk camilan keluarga, arisan, pengajian, maupun snack box acara.",
+    tier: "secondary",
+    image: null,
+    alt: "Placeholder pengembangan untuk foto asli Risoles.",
+    placeholder: true,
+    placeholderNote: "Foto asli Risoles menyusul",
+  },
+  {
+    slug: "ayam-taliwang",
+    name: "Ayam Taliwang",
+    description:
+      "Ayam bumbu khas Lombok dengan rasa gurih-pedas yang meresap dan aroma bakaran sedap.",
+    tier: "supporting",
     image: ayamBakar,
-    alt: "Ilustrasi ayam bakar berbumbu dengan sate dan kentang panggang.",
+    alt: "Ilustrasi sementara hidangan ayam bakar berbumbu.",
     placeholder: true,
   },
   {
-    slug: "nasi-kuah-kampung",
-    name: "Nasi Kuah Kampung",
+    slug: "kari-ayam",
+    name: "Kari Ayam",
     description:
-      "Nasi hangat dengan kuah kaldu yang menenangkan—sederhana, gurih, dan mengenyangkan.",
-    image: nasiKuah,
-    alt: "Ilustrasi nasi putih hangat dengan semangkuk kuah kaldu.",
+      "Kari ayam berkuah santan gurih dengan rempah hangat, cocok disajikan bersama nasi atau lontong.",
+    tier: "supporting",
+    image: ayamPan,
+    alt: "Ilustrasi sementara kari ayam berbumbu rempah.",
     placeholder: true,
   },
   {
-    slug: "lapis-legit",
-    name: "Lapis Legit",
+    slug: "paket-lauk-acara",
+    name: "Paket Lauk Acara",
     description:
-      "Lapisan tipis yang lembut dan kaya mentega, dipotong kecil untuk momen yang manis.",
-    image: lapisLegit,
-    alt: "Ilustrasi potongan kue lapis legit dengan krim dan taburan cokelat.",
+      "Susunan lauk rumahan siap santap yang disesuaikan untuk jamuan keluarga, arisan, atau pertemuan.",
+    tier: "supporting",
+    image: null,
+    alt: "Placeholder pengembangan untuk foto asli Paket Lauk Acara.",
     placeholder: true,
-  },
-  {
-    slug: "bolu-cokelat",
-    name: "Bolu Cokelat",
-    description:
-      "Bolu cokelat lembut dengan lapisan ganache yang pekat dan tidak berlebihan.",
-    image: boluCokelat,
-    alt: "Ilustrasi bolu cokelat dengan ganache dan krim cokelat.",
-    placeholder: true,
-  },
-  {
-    slug: "puding-cokelat",
-    name: "Puding Cokelat",
-    description:
-      "Puding cokelat dingin dengan krim lembut, biskuit, dan saus yang mengalir pelan.",
-    image: puding,
-    alt: "Ilustrasi puding cokelat dalam gelas dengan krim dan biskuit.",
-    placeholder: true,
+    placeholderNote: "Foto asli Paket Lauk Acara menyusul",
   },
 ];

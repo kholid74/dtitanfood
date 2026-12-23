@@ -7,7 +7,7 @@ import { foodApps, isConfiguredUrl } from "../data/site";
   <div class="shell available-inner">
     <div class="available-copy">
       <h2 id="available-title" class="available-title">
-        {availableContent.heading.lead} <em>{availableContent.heading.accent}</em>
+        {availableContent.heading}
       </h2>
       <p>{availableContent.intro}</p>
     </div>
@@ -36,7 +36,7 @@ import { foodApps, isConfiguredUrl } from "../data/site";
                   <span class="platform-name">{app.name}</span>
                 </a>
               ) : (
-                <div class="platform" aria-disabled="true">
+                <div class="platform">
                   <img
                     src={app.logo}
                     alt=""

@@ -4,58 +4,135 @@ import { Image } from "astro:assets";
 import WhatsAppLink from "./WhatsAppLink.astro";
 import { favoritesContent } from "../data/content";
 import { products } from "../data/products";
+
+const primaryProduct = products.find((p) => p.tier === "primary");
+const secondaryProduct = products.find((p) => p.tier === "secondary");
+const featuredProducts = [primaryProduct, secondaryProduct].filter(
+  (p): p is NonNullable<typeof p> => Boolean(p)
+);
+const supportingProducts = products.filter((p) => p.tier === "supporting");
 ---
 
 <section id="favorit" class="section favorites" aria-labelledby="favorites-title">
-  <div class="shell favorites-grid">
-    <div class="favorites-intro">
-      <h2 id="favorites-title" class="display-lg favorites-title">
-        {favoritesContent.heading.lead} <em>{favoritesContent.heading.accent}</em>
-      </h2>
-      <p class="favorites-description">{favoritesContent.intro}</p>
-      <p class="favorites-note">{favoritesContent.note}</p>
-      <WhatsAppLink
-        label={favoritesContent.generalCta}
-        message="Halo D'titans Food, saya ingin bertanya tentang menu favorit dan ketersediaannya."
-        variant="text"
-        ariaLabel="Tanyakan menu lain via WhatsApp"
-      />
+  <div class="shell">
+    <div class="favorites-head">
+      <div class="favorites-head-main">
+        <h2 id="favorites-title" class="favorites-title">
+          <span class="favorites-title-line">{favoritesContent.heading.lead}</span>
+          <span class="favorites-title-line">
+            <em>{favoritesContent.heading.accent}</em>
+          </span>
+        </h2>
+        <p class="favorites-description">{favoritesContent.intro}</p>
+      </div>
+      <div class="favorites-head-aside">
+        <p class="favorites-note">{favoritesContent.note}</p>
+        <WhatsAppLink
+          label={favoritesContent.generalCta}
+          message="Halo D'titans Food, saya ingin bertanya tentang menu andalan dan ketersediaannya."
+          variant="text"
+          ariaLabel="Tanyakan menu lain via WhatsApp"
+        />
+      </div>
     </div>
 
-    <ol class="menu-ledger" aria-label="Daftar menu favorit">
+    <div class="favorites-featured">
       {
-        products.map((product, index) => (
-          <li class="menu-row">
-            <figure class="menu-photo">
-              <Image
-                src={product.image}
-                alt={product.alt}
-                widths={[224, 360, 540]}
-                sizes="(min-width: 768px) 176px, 112px"
-                loading="lazy"
-                decoding="async"
-              />
+        featuredProducts.map((product) => (
+          <article
+            class:list={[
+              "featured-item",
+              product.tier === "primary"
+                ? "featured-item--primary"
+                : "featured-item--secondary",
+            ]}
+          >
+            <figure class="featured-photo">
+              {product.image ? (
+                <Image
+                  src={product.image}
+                  alt={product.alt}
+                  widths={[480, 720, 1080]}
+                  sizes={
+                    product.tier === "primary"
+                      ? "(min-width: 1024px) 52vw, 92vw"
+                      : "(min-width: 1024px) 34vw, 92vw"
+                  }
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div
+                  class="media-placeholder"
+                  role="img"
+                  aria-label={product.alt}
+                >
+                  <span class="media-placeholder-tag">Dokumentasi Menyusul</span>
+                  <span class="media-placeholder-name">
+                    {product.placeholderNote ?? product.name}
+                  </span>
+                </div>
+              )}
             </figure>
 
-            <div class="menu-copy">
-              <div class="menu-heading">
-                <h3 class="menu-name">{product.name}</h3>
-                <span class="menu-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <p class="menu-description">{product.description}</p>
+            <div class="featured-copy">
+              <h3 class="featured-name">{product.name}</h3>
+              <p class="featured-description">{product.description}</p>
               <WhatsAppLink
-                label={favoritesContent.productCta}
-                message={`Halo D'titans Food, saya ingin bertanya tentang *${product.name}*. Apakah sedang tersedia?`}
+                label={`Tanyakan ${product.name}`}
+                message={`Halo D'titans Food, saya ingin bertanya tentang *${product.name}*. Apakah tersedia?`}
                 variant="text"
-                class="menu-cta"
-                ariaLabel={`Tanyakan menu ini: ${product.name} via WhatsApp`}
+                class="featured-cta"
+                ariaLabel={`Tanyakan ${product.name} via WhatsApp`}
               />
             </div>
-          </li>
+          </article>
         ))
       }
-    </ol>
+    </div>
+
+    <div class="favorites-supporting">
+      <h3 class="sr-only">
+        {favoritesContent.supportingHeading}
+      </h3>
+      <ul class="supporting-grid" aria-label="Pilihan menu pendukung">
+        {
+          supportingProducts.map((product) => (
+            <li class="supporting-item">
+              <figure class="supporting-photo">
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={product.alt}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 44vw, 92vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div
+                    class="media-placeholder media-placeholder--compact"
+                    role="img"
+                    aria-label={product.alt}
+                  >
+                    <span class="media-placeholder-tag">Foto Menyusul</span>
+                    <span class="media-placeholder-name">{product.name}</span>
+                  </div>
+                )}
+              </figure>
+              <h4 class="supporting-name">{product.name}</h4>
+              <p class="supporting-description">{product.description}</p>
+              <WhatsAppLink
+                label={favoritesContent.productCta}
+                message={`Halo D'titans Food, saya ingin bertanya tentang *${product.name}*. Apakah tersedia?`}
+                variant="text"
+                class="supporting-cta"
+                ariaLabel={`Tanyakan menu ini: ${product.name} via WhatsApp`}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>

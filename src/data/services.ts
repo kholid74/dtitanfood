@@ -1,17 +1,18 @@
 import type { ImageMetadata } from "astro";
 
 import tumpeng from "../assets/images/catering/tumpeng.jpg";
-import customCakes from "../assets/images/catering/custom-cakes.jpg";
 import catering from "../assets/images/catering/catering.jpg";
 
 export interface Service {
   slug: string;
   name: string;
   description: string;
-  image: ImageMetadata;
+  role: "primary" | "supporting";
+  /** Null when no accurate photo exists yet (renders neutral development placeholder). */
+  image: ImageMetadata | null;
   alt: string;
-  /** Stock/generated placeholder. Replace with real catering photography. */
   placeholder: boolean;
+  placeholderNote?: string;
   credit?: {
     label: string;
     href: string;
@@ -20,34 +21,38 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    slug: "tumpeng",
-    name: "Tumpeng",
+    slug: "tumpeng-pesanan-acara",
+    name: "Tumpeng & Pesanan Acara",
     description:
-      "Susunan nasi dan lauk untuk syukuran, ulang tahun, dan acara keluarga yang ingin ditandai dengan hangat.",
+      "Tumpeng nasi kuning atau nasi uduk lengkap dengan lauk pendamping untuk syukuran, ulang tahun, peresmian, dan acara keluarga.",
+    role: "primary",
     image: tumpeng,
-    alt: "Ilustrasi tumpeng nasi kuning dengan lauk pendamping di atas daun pisang.",
+    alt: "Ilustrasi sementara tumpeng nasi kuning dengan lauk pendamping di atas daun pisang.",
     placeholder: true,
     credit: {
-      label: "Foto: Fidii / CC BY-SA 4.0",
+      label: "Foto tumpeng: Fidii / CC BY-SA 4.0",
       href: "https://commons.wikimedia.org/wiki/File:Sega_Tumpeng.jpg",
     },
   },
   {
-    slug: "custom-cakes",
-    name: "Custom Cakes",
+    slug: "snack-camilan",
+    name: "Snack & Camilan Acara",
     description:
-      "Kue untuk perayaan yang Anda bayangkan—dibuat untuk menjadi bagian dari momen, bukan sekadar pelengkapnya.",
-    image: customCakes,
-    alt: "Ilustrasi potongan kue berlapis dengan krim dan buah segar.",
+      "Pilihan Dimsum Keju Lumer dan Risoles untuk suguhan arisan, pengajian, rapat, serta kumpul keluarga.",
+    role: "supporting",
+    image: null,
+    alt: "Placeholder pengembangan untuk foto asli Snack & Camilan Acara.",
     placeholder: true,
+    placeholderNote: "Foto asli Dimsum Keju Lumer & Risoles menyusul",
   },
   {
-    slug: "catering",
-    name: "Catering",
+    slug: "katering-acara",
+    name: "Katering Acara",
     description:
-      "Pilihan hidangan untuk acara keluarga, kantor, dan pertemuan yang meja makannya lebih panjang.",
+      "Lauk utama seperti Ayam Taliwang dan Kari Ayam beserta paket hidangan untuk acara rumah, arisan, maupun kantor.",
+    role: "supporting",
     image: catering,
-    alt: "Ilustrasi meja hidangan katering dengan aneka sajian dan bunga putih.",
+    alt: "Ilustrasi sementara sajian katering untuk acara.",
     placeholder: true,
   },
 ];

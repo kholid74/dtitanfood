@@ -4,54 +4,115 @@ import { Image } from "astro:assets";
 import WhatsAppLink from "./WhatsAppLink.astro";
 import { cateringContent } from "../data/content";
 import { services } from "../data/services";
+
+const primaryService = services.find((s) => s.role === "primary");
+const supportingServices = services.filter((s) => s.role === "supporting");
 ---
 
 <section id="katering" class="section catering" aria-labelledby="catering-title">
   <div class="shell">
     <div class="catering-head">
-      <h2 id="catering-title" class="display-lg catering-title">
-        {cateringContent.heading.lead} <em>{cateringContent.heading.accent}</em>
-      </h2>
-      <p class="catering-intro">{cateringContent.intro}</p>
+      <div class="catering-head-main">
+        <h2 id="catering-title" class="catering-title">
+          {cateringContent.heading}
+        </h2>
+        <p class="catering-intro">{cateringContent.intro}</p>
+      </div>
+      <div class="catering-head-action">
+        <WhatsAppLink
+          label={cateringContent.ctaLabel}
+          message="Halo D'titans Food, saya ingin berkonsultasi untuk pesanan acara / katering."
+          variant="light"
+          ariaLabel="Konsultasi Pesanan Acara via WhatsApp"
+        />
+      </div>
     </div>
 
-    <div class="catering-grid">
+    <div class="catering-asymmetric">
       {
-        services.map((service) => (
-          <article class="service-item">
-            <figure class="service-photo">
-              <Image
-                src={service.image}
-                alt={service.alt}
-                widths={[420, 640, 900]}
-                sizes="(min-width: 768px) 30vw, 88vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div class="service-copy">
-              <h3 class="service-name">{service.name}</h3>
-              <p class="service-description">{service.description}</p>
-              {service.credit && (
-                <p class="photo-credit">
-                  <a href={service.credit.href} target="_blank" rel="noopener noreferrer">
-                    {service.credit.label}
-                  </a>
-                </p>
+        primaryService && (
+          <article class="service-primary">
+            <figure class="service-primary-photo">
+              {primaryService.image ? (
+                <Image
+                  src={primaryService.image}
+                  alt={primaryService.alt}
+                  widths={[540, 840, 1200]}
+                  sizes="(min-width: 1024px) 50vw, 92vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div
+                  class="media-placeholder media-placeholder--dark"
+                  role="img"
+                  aria-label={primaryService.alt}
+                >
+                  <span class="media-placeholder-tag">Foto Menyusul</span>
+                  <span class="media-placeholder-name">
+                    {primaryService.placeholderNote ?? primaryService.name}
+                  </span>
+                </div>
               )}
-              <WhatsAppLink
-                label={cateringContent.ctaLabel}
-                message={`Halo D'titans Food, saya ingin bertanya tentang layanan *${service.name}*. Boleh dibantu detailnya?`}
-                variant="text-light"
-                class="service-cta"
-                ariaLabel={`Tanyakan kategori ini: ${service.name} via WhatsApp`}
-              />
+            </figure>
+            <div class="service-primary-copy">
+              <h3 class="service-name">{primaryService.name}</h3>
+              <p class="service-description">{primaryService.description}</p>
             </div>
           </article>
-        ))
+        )
       }
+
+      <div class="service-supporting-stack">
+        {
+          supportingServices.map((service) => (
+            <article class="service-supporting">
+              <figure class="service-supporting-photo">
+                {service.image ? (
+                  <Image
+                    src={service.image}
+                    alt={service.alt}
+                    widths={[360, 540, 760]}
+                    sizes="(min-width: 1024px) 34vw, 92vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div
+                    class="media-placeholder media-placeholder--dark media-placeholder--compact"
+                    role="img"
+                    aria-label={service.alt}
+                  >
+                    <span class="media-placeholder-tag">Dokumentasi Menyusul</span>
+                    <span class="media-placeholder-name">
+                      {service.placeholderNote ?? service.name}
+                    </span>
+                  </div>
+                )}
+              </figure>
+              <div class="service-supporting-copy">
+                <h3 class="service-name service-name--supporting">
+                  {service.name}
+                </h3>
+                <p class="service-description">{service.description}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
 
-    <p class="catering-note">{cateringContent.note}</p>
+    <div class="catering-footnotes">
+      <p class="catering-note">{cateringContent.note}</p>
+      <p class="photo-credit">
+        <a
+          href={cateringContent.creditHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {cateringContent.credit}
+        </a>
+      </p>
+    </div>
   </div>
 </section>

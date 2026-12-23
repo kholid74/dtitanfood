@@ -2,7 +2,7 @@
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import WhatsAppLink from "./WhatsAppLink.astro";
-import { navigation, site } from "../data/site";
+import { isInstagramConfigured, navigation, site } from "../data/site";
 ---
 
 <header class="site-header" data-site-header>
@@ -87,15 +87,21 @@ import { navigation, site } from "../data/site";
         variant="solid"
         class="mobile-menu-cta"
       />
-      <a
-        href={site.instagramUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-link"
-      >
-        <span>Instagram</span>
-        <Icon name="arrow-up-right" />
-      </a>
+      {
+        isInstagramConfigured() ? (
+          <a
+            href={site.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            <span>Instagram</span>
+            <Icon name="arrow-up-right" />
+          </a>
+        ) : (
+          <span class="contact-pending">Instagram (segera aktif)</span>
+        )
+      }
     </div>
   </div>
 </dialog>

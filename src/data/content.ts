@@ -5,86 +5,82 @@ export const heroContent = {
     accent: "Setiap Momen.",
   },
   description:
-    "Masakan rumahan Indonesia untuk meja sehari-hari, syukuran, dan perayaan kecil—dimasak dengan bumbu yang akrab dan perhatian pada detail.",
+    "Home catering untuk arisan, syukuran, dan kumpul keluarga—dari dimsum, risol, tumpeng, hingga ayam taliwang dan kari ayam.",
   primaryCta: "Tanyakan via WhatsApp",
   secondaryCta: "Lihat favorit",
-  conversationNote: "Percakapan langsung dengan dapur kami.",
-  imageCaption: "Ilustrasi—meja untuk berkumpul.",
+  conversationNote: "Pemesanan & konsultasi menu langsung lewat WhatsApp.",
+  imageCaption: "Ilustrasi sementara—sajian dari dapur kami.",
   quickLinks: [
     { label: "Tumpeng", href: "#katering" },
-    { label: "Custom cakes", href: "#katering" },
-    { label: "Katering", href: "#katering" },
+    { label: "Snack & Camilan", href: "#katering" },
+    { label: "Katering Acara", href: "#katering" },
   ],
 };
 
 export const favoritesContent = {
-  heading: { lead: "Favorit dari", accent: "dapur kami." },
+  heading: {
+    lead: "Menu Andalan",
+    accent: "Dapur Kami.",
+  },
   intro:
-    "Menu yang sering hadir di meja pelanggan—dari yang hangat dan mengenyangkan sampai yang manis untuk penutup. Tanyakan ketersediaannya langsung kepada kami.",
-  note: "Harga, porsi, dan ketersediaan dibicarakan langsung melalui WhatsApp.",
+    "Dari camilan andalan seperti Dimsum Keju Lumer dan Risoles hingga lauk utama untuk makan harian maupun acara keluarga.",
+  supportingHeading: "Pilihan Menu Lainnya",
+  note: "Harga dan jumlah porsi dibicarakan langsung melalui WhatsApp.",
   generalCta: "Tanyakan menu lain",
   productCta: "Tanyakan menu ini",
 };
 
 export const cateringContent = {
-  heading: { lead: "Katering &", accent: "pesanan khusus." },
+  heading: "Katering & Pesanan Acara.",
   intro:
-    "Tumpeng untuk syukuran, kue untuk perayaan, atau hidangan untuk acara yang lebih ramai. Ceritakan momennya; kami bantu menyusun hidangan yang pas.",
-  ctaLabel: "Tanyakan kategori ini",
-  note: "Detail seperti porsi, harga, dan waktu disepakati langsung lewat percakapan.",
+    "Selain pemesanan menu harian, kami melayani pesanan khusus untuk syukuran, arisan, pengajian, dan pertemuan keluarga maupun kantor.",
+  ctaLabel: "Konsultasi Pesanan Acara via WhatsApp",
+  note: "Detail pilihan menu, porsi, harga, dan jadwal disepakati langsung lewat percakapan WhatsApp.",
+  credit: "Foto tumpeng: Fidii / CC BY-SA 4.0.",
+  creditHref: "https://commons.wikimedia.org/wiki/File:Sega_Tumpeng.jpg",
 };
 
 export const storyContent = {
-  heading: { lead: "Dari dapur kami,", accent: "untuk meja Anda." },
+  heading: "Tentang Dapur D'titans Food.",
   paragraphs: [
-    "Berawal dari dapur rumah—dari masakan untuk keluarga, lalu kerabat, lalu meja-meja yang lebih ramai. Kami percaya hidangan yang baik tidak selalu rumit; ia hanya perlu dibuat dengan sungguh-sungguh.",
-    "Sampai hari ini, pesanan masih disiapkan dengan cara yang sama: bumbu diracik, kue dipanggang, dan setiap hidangan ditata dengan tangan.",
+    "D'titans Food adalah usaha masakan rumahan dan katering yang melayani pemesanan harian maupun pesanan khusus untuk acara.",
+    "Mulai dari camilan seperti Dimsum Keju Lumer dan Risoles hingga hidangan utama dan tumpeng, setiap pesanan didiskusikan langsung agar sesuai dengan kebutuhan acara Anda.",
   ],
-  pullQuote:
-    "Yang Anda pesan bukan hanya makanan—Anda memesan waktu untuk berkumpul.",
-  imageCaption: "Ilustrasi—bumbu di dapur kami.",
+  imageCaption: "Ilustrasi sementara—dokumentasi dapur asli menyusul.",
   cta: "Lihat galeri",
 };
 
 export const whyContent = {
-  heading: { lead: "Bukan sekadar", accent: "makanan di meja." },
-  intro:
-    "Bukan karena banyaknya lauk, tetapi karena setiap detail dikerjakan dengan tangan dan perhatian.",
+  heading: "Kenapa Memesan di D'titans Food.",
+  intro: "Tiga hal utama yang memudahkan Anda saat memesan untuk kebutuhan harian maupun acara.",
   items: [
     {
-      title: "Dimasak dengan tangan",
-      body: "Bumbu diracik dan hidangan disiapkan di dapur kami, satu per satu.",
+      title: "Pilihan menu untuk kebutuhan sehari-hari",
+      body: "Tersedia camilan dan lauk rumahan seperti Dimsum Keju Lumer, Risoles, Ayam Taliwang, dan Kari Ayam.",
     },
     {
-      title: "Rasa yang akrab",
-      body: "Menu yang dekat dengan selera meja keluarga Indonesia, tanpa kejutan yang tidak perlu.",
+      title: "Pesanan khusus untuk acara",
+      body: "Melayani tumpeng, suguhan camilan, dan paket hidangan untuk arisan, syukuran, maupun pertemuan.",
     },
     {
-      title: "Dibicarakan personal",
-      body: "Setiap pesanan dimulai dari percakapan tentang momen Anda, bukan dari formulir.",
-    },
-    {
-      title: "Detail sampai meja",
-      body: "Dari penataan hingga penyajian, kami memikirkan detail kecil yang membuat meja terasa siap.",
+      title: "Konsultasi pesanan langsung via WhatsApp",
+      body: "Pilihan menu, porsi, dan jadwal pengantaran dibicarakan langsung tanpa formulir yang rumit.",
     },
   ],
-  closing: "Kami menikmati prosesnya. Semoga itu terasa di meja Anda.",
 };
 
 export const galleryContent = {
-  heading: { lead: "Sepotong dari", accent: "meja kami." },
+  heading: "Galeri Sajian.",
   intro:
-    "Beberapa hal paling baik dinikmati langsung. Sementara itu, ini sebagian kecil dari warna dan suasana yang keluar dari dapur kami.",
+    "Cuplikan sementara sambil menunggu dokumentasi foto asli dari dapur D'titans Food.",
   footnote:
-    "Foto saat ini merupakan ilustrasi; dokumentasi asli akan menyusul.",
-  credit: "Tumpeng: Fidii / CC BY-SA 4.0. Foto lain: Unsplash.",
-  creditHref: "https://commons.wikimedia.org/wiki/File:Sega_Tumpeng.jpg",
+    "Foto saat ini merupakan ilustrasi sementara; dokumentasi asli produk D'titans Food akan menggantikan bagian ini.",
 };
 
 export const ebookContent = {
-  heading: { lead: "From", accent: "Our Kitchen" },
+  heading: { lead: "Dari", accent: "Dapur Kami" },
   intro:
-    "Sebuah kumpulan resep dan catatan dari dapur D'titans Food—untuk Anda yang ingin membawa rasa rumah ke meja sendiri.",
+    "Kumpulan resep dan catatan dapur D'titans Food—untuk Anda yang ingin mencoba memasak hidangan rumahan sendiri.",
   status: "E-book ini sedang disiapkan. Tautan pembelian akan diaktifkan di sini saat siap.",
   cta: "Segera hadir",
   availableCta: "Dapatkan e-book",
@@ -93,40 +89,36 @@ export const ebookContent = {
 };
 
 export const orderContent = {
-  heading: { lead: "Satu pesan,", accent: "lalu kita mulai." },
+  heading: "Cara Pesan.",
   intro:
-    "Tidak perlu membuat akun atau mengisi formulir. Percakapan dengan dapur kami adalah langkah pertama.",
+    "Tidak perlu membuat akun atau mengisi formulir. Cukup mulai percakapan lewat WhatsApp.",
   steps: [
     {
-      title: "Pilih hidangan",
-      body: "Mulai dari satu menu favorit atau kategori katering yang Anda butuhkan.",
+      title: "Pilih menu atau konsultasikan kebutuhan acara",
+      body: "Tentukan menu andalan atau sampaikan jenis acara yang ingin Anda siapkan.",
     },
     {
-      title: "Ceritakan momennya",
-      body: "Kirim pesan dengan tanggal, jumlah tamu, dan gambaran acara Anda.",
+      title: "Hubungi D'titans Food melalui WhatsApp",
+      body: "Kirim pesan langsung untuk menanyakan ketersediaan dan pilihan porsi.",
     },
     {
-      title: "Susun detailnya",
-      body: "Kami membalas untuk membicarakan ketersediaan, porsi, dan penyesuaian.",
-    },
-    {
-      title: "Meja pun siap",
-      body: "Setelah detail disepakati, dapur mulai menyiapkan pesanan untuk Anda.",
+      title: "Konfirmasi pesanan bersama D'titans Food",
+      body: "Detail menu, jumlah, dan waktu pengantaran disepakati bersama sebelum diproses.",
     },
   ],
-  cta: "Mulai percakapan",
-  note: "Percakapan langsung dengan dapur kami, tanpa perantara.",
+  cta: "Mulai Percakapan WhatsApp",
+  note: "Pemesanan dibicarakan langsung dengan dapur D'titans Food.",
 };
 
 export const availableContent = {
-  heading: { lead: "Segera di", accent: "platform pesan antar." },
+  heading: "Segera di Platform Pesan Antar.",
   intro:
-    "Tautan pemesanan GoFood, ShopeeFood, dan GrabFood akan ditambahkan di sini setelah aktif.",
-  note: "Saat ini pemesanan dilakukan melalui WhatsApp.",
+    "Tautan GoFood, GrabFood, dan ShopeeFood akan diaktifkan di sini setelah resmi tersedia.",
+  note: "Saat ini pemesanan dilakukan langsung melalui WhatsApp.",
 };
 
 export const footerContent = {
-  tagline: "Masakan rumahan & katering untuk momen yang berarti.",
+  tagline: "Home catering & masakan rumahan untuk arisan, syukuran, dan acara Anda.",
   navigationHeading: "Jelajahi",
   contactHeading: "Hubungi kami",
   whatsappLabel: "WhatsApp",

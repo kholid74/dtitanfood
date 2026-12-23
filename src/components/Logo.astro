@@ -1,18 +1,26 @@
 ---
 import { Image } from "astro:assets";
-import logo from "../assets/images/brand/logo.png";
+import logoDark from "../assets/images/brand/logo_transparent.png";
+import logoLight from "../assets/images/brand/logo_transparent_v2.png";
 
 interface Props {
   class?: string;
   loading?: "eager" | "lazy";
+  variant?: "dark" | "light";
 }
 
-const { class: className = "", loading = "eager" } = Astro.props;
+const {
+  class: className = "",
+  loading = "eager",
+  variant = "dark",
+} = Astro.props;
+
+const src = variant === "light" ? logoLight : logoDark;
 ---
 
 <Image
-  src={logo}
-  alt="D'titans Food — Homemade Food & Catering"
+  src={src}
+  alt="D'titans Food — Masakan Rumahan & Katering"
   width={320}
   height={213}
   loading={loading}
